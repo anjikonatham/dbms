@@ -1,0 +1,25 @@
+ -- CREATE DATABASE PERSONDETAILS;
+  -- use PERSONDETAILS;
+ -- CREATE TABLE Person(
+ -- person_id INT PRIMARY KEY,
+ -- name VARCHAR(50)
+ -- );
+ -- CREATE TABLE Passport(
+ -- passport_id INT PRIMARY KEY,
+ -- passport_number VARCHAR(100),
+ -- person_id INT UNIQUE,
+ -- FOREIGN KEY(person_id)
+ -- REFERENCES Person(person_id)
+ -- );
+ -- desc Person;
+ -- desc Passport;
+ -- INSERT INTO Person
+-- VALUES
+-- (1,'RAHUL'),
+-- (2,'PRIYA');
+-- INSERT INTO Passport
+-- VALUES
+-- (101,'IND12345',1),
+-- (102,'IND67890',2);
+-- select * from Person;
+select * from Passport;

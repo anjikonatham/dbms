@@ -1,0 +1,11 @@
+ -- CREATE DATABASE Stu;
+ -- USE Stu;
+--  CREATE TABLE Student(
+-- Student_id INT,
+-- name VARCHAR(100) NOT NULL,
+-- age INT
+-- );
+-- INSERT INTO Student
+-- VALUES(101,'RAHUL',21);
+-- INSERT INTO Student
+--  VALUES(102,'NULL',23);

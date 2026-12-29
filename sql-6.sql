@@ -1,0 +1,98 @@
+-- CREATE DATABASE CompanyAB;
+-- use CompanyAB;
+-- CREATE TABLE Department(
+-- dept_id INT PRIMARY KEY,
+-- dept_name VARCHAR(50),
+-- location VARCHAR(50)
+-- );
+-- INSERT INTO Department VALUES
+-- (1,'IT','BANGOLORE'),
+-- (2,'HR','HYDERABAD'),
+-- (3,'FINANCE','CHENNAI'),
+-- (4,'MARKETING','MUMBAI'),
+-- (5,'SALES','DELHI');
+-- select * from Department;
+-- CREATE TABLE Employee(
+-- emp_id INT PRIMARY KEY,
+-- emp_name VARCHAR(50),
+-- salary DECIMAL(10,2),
+-- age INT,
+-- dept_id INT,
+-- manager_id INT,
+-- city VARCHAR(50),
+-- FOREIGN KEY(dept_id) REFERENCES Department(dept_id)
+-- );
+-- INSERT INTO Employee VALUES
+-- (101,'RAHUL',60000,25,1,NULL,'BENGALORE'),
+-- (102,'PRIYA',70000,24,1,101,'BENGALORE'),
+-- (103,'KIRAN',45000,27,2,101,'HYDERABAD'),
+-- (104,'CHARAN',90000,22,3,NULL,'CHENNAI'),
+-- (105,'SNEHA',55000,26,2,103,'HYDERABAD'),
+-- (106,'MEENA',80000,25,3,104,'CHENNAI'),
+-- (107,'VIJAY',40000,23,4,NULL,'MUMBAI'),
+-- (108,'ANANYA',46000,32,1,102,'BENGALORE'),
+-- (109,'RAVI',50000,27,5,NULL,'DELHI'),
+-- (110,'DIVYA',70000,28,5,109,'DELHI');
+-- SELECT dept_id,COUNT(*) AS total_employees
+-- FROM employee
+-- GROUP BY dept_id
+-- HAVING COUNT(*) > 2;
+-- SELECT *
+-- FROM Employee
+-- ORDER BY salary DESC;
+-- SELECT *
+-- FROM Employee
+-- ORDER BY salary ASC;
+-- SELECT DISTINCT city
+-- FROM Employee;
+-- SELECT emp_name,salary,
+-- CASE
+-- WHEN salary >=80000 THEN 'High Salary'
+-- WHEN salary >=50000 THEN 'Medium Salary'
+-- ELSE 'Low Salary'
+-- END AS salary_category
+-- FROM Employee;
+-- SELECT emp_name,salary
+-- FROM Employee
+-- ORDER BY salary DESC
+-- LIMIT 3;
+-- SELECT
+-- COUNT(*) AS total_employees,
+-- SUM(salary) AS total_salary,
+-- AVG(salary) AS average_salary,
+-- MAX(salary) AS highest_salary,
+-- MIN(salary) AS lowest_salary
+-- FROM Employee;
+-- SELECT
+-- emp_name,
+-- salary,
+-- ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
+-- FROM Employee;
+-- SELECT
+-- emp_name,
+-- salary,
+-- RANK() OVER (ORDER BY salary ASC) AS salary_rank
+-- FROM Employee;
+-- use companyAB;
+-- SELECT
+-- emp_name,
+-- dept_id,
+-- salary,
+-- RANK() OVER (
+-- PARTITION BY dept_id
+-- ORDER BY salary DESC
+-- ) AS dept_rank
+-- FROM Employee;
+-- SELECT
+-- e.emp_id,
+-- e.emp_name,
+-- d.dept_name
+-- FROM Employee e
+-- INNER JOIN Department d
+-- ON e.dept_id=d.dept_id;
+-- SELECT
+-- e.emp_name,
+-- d.dept_name
+-- FROM Employee e
+-- LEFT JOIN Department d
+-- ON e.dept_id=d.dept_id;
